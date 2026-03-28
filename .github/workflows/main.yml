@@ -42,4 +42,7 @@ jobs:
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token:
+          # 这个环境变量是 GitHub 自动生成的，不需要你手动去创建 Secret
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # 【关键】Vite 打包默认输出是 dist。如果你的 vite.config.ts 改过名，请同步修改。
+          publish_dir: ./dist
