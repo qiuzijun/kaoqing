@@ -8,7 +8,7 @@ import compression from "vite-plugin-compression";
 import path from "path";
 // https://vite.dev/config/
 export default defineConfig({
-  base: "./", // 【关键】改为相对路径，适配 OSS 环境
+  base: "/kaoqing/", // 【关键】改为相对路径，适配 OSS 环境
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
