@@ -1,0 +1,45 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main # 当你向 main 分支推送代码时触发
+
+permissions:
+  contents: write # 必须赋予写权限，否则无法发布到 gh-pages 分支
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. 拉取代码
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. 安装 pnpm 环境
+      - name: Install pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9 # 也可以写最新版本，例如 9
+
+      # 3. 设置 Node 环境并使用 pnpm 缓存
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      # 4. 安装依赖
+      - name: Install dependencies
+        run: pnpm install
+
+      # 5. 执行打包
+      - name: Build
+        run: pnpm run build
+
+      # 6. 部署到 GitHub Pages 分支
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token:
